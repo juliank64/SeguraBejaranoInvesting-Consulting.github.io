@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segura Bejarano | Investing Consulting & Licitaciones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide-react/0.263.1/lucide-react.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #F9F7F2;
+            --text-color: #1A1A1A;
+            --accent-color: #BC2122;
+            --border-color: #D1CEC5;
+            --border-light: #E5E2D9;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Instrument Sans', sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Global Elements --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .line-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .double-line {
+            border-top: 3px solid var(--text-color);
+            border-bottom: 1px solid var(--text-color);
+            height: 8px;
+            margin: 40px 0;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background: var(--bg-color);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .nav-left, .nav-right {
+            flex: 1;
+        }
+
+        .nav-right {
+            text-align: right;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .hero-date {
+            font-family: var(--mono);
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.95;
+            margin-bottom: 30px;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero.active h1 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-top: 60px;
+            text-align: left;
+            align-items: start;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: var(--text-color);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- Services Bento Grid --- */
+        .section-label {
+            font-family: var(--mono);
+            color: var(--accent-color);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .services {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1px;
+            background-color: var(--border-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .bento-item {
+            background-color: var(--bg-color);
+            padding: 40px;
+            transition: background 0.4s;
+        }
+
+        .bento-item:hover {
+            background-color: #fffdf9;
+        }
+
+        .bento-item h3 {
+            font-family: var(--serif);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .col-6 { grid-column: span 6; }
+        .col-4 { grid-column: span 4; }
+        .col-8 { grid-column: span 8; }
+        .col-12 { grid-column: span 12; }
+
+        /* --- Narrative Section --- */
+        .narrative {
+            padding: 120px 0;
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .reveal-text {
+            font-family: var(--serif);
+            font-size: 4vw;
+            line-height: 1.2;
+            max-width: 90%;
+        }
+
+        .reveal-text span {
+            opacity: 0.2;
+            transition: opacity 0.5s;
+        }
+
+        .reveal-text span.active {
+            opacity: 1;
+        }
+
+        /* --- Social Proof --- */
+        .metrics {
+            display: flex;
+            justify-content: space-between;
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .metric-item {
+            text-align: left;
+        }
+
+        .metric-value {
+            font-family: var(--serif);
+            font-size: 64px;
+            display: block;
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-family: var(--mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+        }
+
+        /* --- Contact Form --- */
+        .contact-section {
+            padding: 100px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        label {
+            font-family: var(--mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            font-family: var(--sans);
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: var(--accent-color);
+        }
+
+        .btn-submit {
+            background: var(--text-color);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-family: var(--mono);
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-color);
+        }
+
+        /* --- Privacy Policy Accordion --- */
+        .privacy-toggle {
+            cursor: pointer;
+            font-family: var(--mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            background: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .privacy-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--border-light);
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .privacy-content p {
+            padding: 20px;
+            font-size: 13px;
+            color: #444;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .privacy-content.open {
+            max-height: 1000px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            font-family: var(--mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 968px) {
+            header nav { flex-direction: column; gap: 10px; }
+            .nav-left, .nav-right { text-align: center; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .col-6, .col-4, .col-8, .col-12 { grid-column: span 12; }
+            .contact-section { grid-template-columns: 1fr; }
+            .metrics { flex-direction: column; gap: 40px; }
+            footer { flex-direction: column; text-align: center; }
+        }
+
+        /* Custom Cursor Animation */
+        .cursor-follower {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+        }
+
+        /* Sub-grid for systems grouping */
+        .systems-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background-color: var(--border-color);
+            width: 100%;
+        }
+        
+        .strategy-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background-color: var(--border-color);
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .systems-group, .strategy-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-follower" id="cursor"></div>
+
+    <div class="container">
+        <header>
+            <nav>
+                <div class="nav-left">Segura Bejarano — Investing Consulting</div>
+                <a href="#" class="logo">S.B.</a>
+                <div class="nav-right" id="current-date-nav">Cargando fecha...</div>
+            </nav>
+        </header>
+
+        <section class="hero" id="hero">
+            <span class="hero-date" id="hero-date-display">ANÁLISIS ESTRATÉGICO</span>
+            <h1>Estrategia Financiera &<br>Dominio de la Contratación Estatal</h1>
+            
+            <div class="double-line"></div>
+
+            <div class="hero-grid">
+                <div class="hero-desc">
+                    <span class="section-label">01. NUESTRA MISIÓN</span>
+                    <p>Transformamos la complejidad de la contratación estatal en una ventaja competitiva. Especialistas en SECOP I/II y estructuración de presupuestos de alto rendimiento.</p>
+                </div>
+                <div class="hero-main-action">
+                    <a href="#contacto" class="cta-primary">Iniciar Consultoría Especializada</a>
+                </div>
+                <div class="hero-stats">
+                    <span class="section-label">02. ESTÁNDAR DE ÉXITO</span>
+                    <p>Optimización de recursos y mitigación de riesgos financieros bajo la firma Segura Bejarano.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="servicios">
+            <span class="section-label">ÍNDICE DE SERVICIOS ESPECIALIZADOS</span>
+            <div class="bento-grid">
+                <!-- Finanzas -->
+                <div class="bento-item col-12 animate-on-scroll">
+                    <span class="section-label">FINANZAS</span>
+                    <h3>Finanzas Corporativas & Análisis</h3>
+                    <p>Estructuramos modelos financieros robustos que garantizan la viabilidad y rentabilidad de sus proyectos a largo plazo.</p>
+                </div>
+
+                <!-- Estrategia Group -->
+                <div class="col-12 animate-on-scroll">
+                    <div class="bento-item" style="border-bottom: 1px solid var(--border-color);">
+                        <span class="section-label">ESTRATEGIA</span>
+                    </div>
+                    <div class="strategy-group">
+                        <div class="bento-item">
+                            <h3>Estructuración de Presupuestos</h3>
+                            <p>Precisión matemática en cada rubro para maximizar la competitividad en propuestas públicas.</p>
+                        </div>
+                        <div class="bento-item">
+                            <h3>Crecimiento de Cartera apalancado en Contratación Pública</h3>
+                            <p>Estrategias de expansión y solidez financiera diseñadas para capitalizar las oportunidades del mercado estatal de manera sostenible.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistemas Group -->
+                <div class="col-12 animate-on-scroll">
+                    <div class="bento-item" style="border-bottom: 1px solid var(--border-color);">
+                        <span class="section-label">SISTEMAS</span>
+                    </div>
+                    <div class="systems-group">
+                        <div class="bento-item">
+                            <h3>Dominio SECOP I & II</h3>
+                            <p>Gestión impecable en plataformas de contratación estatal, asegurando transparencia y cumplimiento técnico.</p>
+                        </div>
+                        <div class="bento-item">
+                            <h3>Acompañamiento en Licitaciones Públicas</h3>
+                            <p>Desde la evaluación de pliegos hasta la adjudicación, operamos como su brazo técnico en cada etapa del proceso estatal.</p>
+                        </div>
+                        <div class="bento-item">
+                            <h3>Tienda Virtual del Estado Colombiano</h3>
+                            <p>Gestión estratégica de catálogos y transacciones en los Acuerdos Marco de Precios para una eficiencia superior.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riesgos -->
+                <div class="bento-item col-12 animate-on-scroll">
+                    <span class="section-label">RIESGOS</span>
+                    <h3>Evaluación de Riesgos</h3>
+                    <p>Análisis predictivo de factores que puedan afectar la ejecución contractual o la salud financiera empresarial.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="narrative">
+            <div class="container">
+                <p class="reveal-text" id="revealText">
+                    <span>El</span> <span>éxito</span> <span>en</span> <span>el</span> <span>sector</span> <span>público</span> <span>no</span> <span>es</span> <span>cuestión</span> <span>de</span> <span>suerte,</span> <span>sino</span> <span>de</span> <span>una</span> <span>arquitectura</span> <span>financiera</span> <span>infalible.</span> <span>Unimos</span> <span>la</span> <span>precisión</span> <span>del</span> <span>análisis</span> <span>con</span> <span>el</span> <span>conocimiento</span> <span>profundo</span> <span>de</span> <span>la</span> <span>ley.</span>
+                </p>
+            </div>
+        </section>
+
+        <section class="metrics">
+            <div class="metric-item animate-on-scroll">
+                <span class="metric-label">Eficiencia Operativa</span>
+                <span class="metric-value">+45%</span>
+            </div>
+            <div class="metric-item animate-on-scroll">
+                <span class="metric-label">Probabilidad de Adjudicación</span>
+                <span class="metric-value">X2.5</span>
+            </div>
+            <div class="metric-item animate-on-scroll">
+                <span class="metric-label">Riesgo Contractual</span>
+                <span class="metric-value">Mínimo</span>
+            </div>
+            <div class="metric-item animate-on-scroll">
+                <span class="metric-label">Capital Gestionado</span>
+                <span class="metric-value">B+</span>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contacto">
+            <div class="contact-info">
+                <span class="section-label">SOBRE LA FIRMA</span>
+                <h2 style="font-family: var(--serif); font-size: 42px; margin-bottom: 30px;">Segura Bejarano — Investing Consulting</h2>
+                <div style="font-size: 16px; margin-bottom: 40px; text-align: justify;">
+                    <p style="margin-bottom: 15px;">Como asesor financiero con experiencia en contratación pública, mi compromiso es elevar los estándares de su empresa para enfrentar los desafíos de la licitación moderna con seguridad técnica y financiera.</p>
+                    
+                    <p style="margin-bottom: 15px;"><strong>Zenith Market:</strong> Participación en procesos de análisis y proyección financiera aplicados al mercado de inversiones, orientados a identificar oportunidades, riesgos y rentabilidad esperada. Apoyo en estructuración de modelos financieros, revisión de estados e indicadores para toma de decisiones estratégicas, valoración preliminar de proyectos y acompañamiento en procesos de planeación económica para expansión comercial. Trabajo enfocado en la generación de reportes ejecutivos y criterios de evaluación para posibles inversiones corporativas.</p>
+                    
+                    <p><strong>SIGESME (Sistema de Gestión Médica):</strong> Acompañamiento en el desarrollo, implementación y análisis del sistema SIGESME como herramienta para la gestión operativa y administrativa en IPS, EPS y alcaldías municipales. Experiencia vinculada a la contratación pública, monitoreo de licitaciones, elaboración de propuestas técnicas, estructuración documental, evaluación financiera del proyecto y estimación de viabilidad para entidades territoriales. Enfocado en el fortalecimiento de procesos digitales de atención en salud, optimización de recursos y gestión de información bajo criterios de cumplimiento normativo.</p>
+                </div>
+                <div class="line-divider"></div>
+                <div style="font-family: var(--mono); font-size: 12px;">
+                    CORREO: CONTACTO@SEGURABEJARANO.COM<br>
+                    UBICACIÓN: BOGOTÁ / REMOTO<br>
+                    ESTABLECIDO: 2024
+                </div>
+            </div>
+            <div class="contact-form">
+                <span class="section-label">REGISTRO DE CONSULTA</span>
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label>Nombre Completo / Entidad</label>
+                        <input type="text" placeholder="Ej. Corporación Horizonte" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección de Correo Electrónico</label>
+                        <input type="email" placeholder="nombre@entidad.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp</label>
+                        <input type="tel" placeholder="+57 300 000 0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Naturaleza del Requerimiento</label>
+                        <textarea rows="4" placeholder="Describa el proyecto o licitación..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Enviar Solicitud de Análisis</button>
+                </form>
+                <div id="formSuccess" style="display:none; margin-top: 20px; font-family: var(--mono); color: var(--accent-color);">
+                    SOLICITUD RECIBIDA. NUESTRO EQUIPO ANALIZARÁ SU CASO EN 24 HORAS.
+                </div>
+
+                <!-- Privacy Policy Toggle -->
+                <button class="privacy-toggle" onclick="togglePrivacy()">
+                    Protección de Datos & Privacidad <span id="privacy-icon">↓</span>
+                </button>
+                <div class="privacy-content" id="privacy-box">
+                    <p>
+                        Segura Bejarano Investing Consulting, en cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013, el Decreto 1074 de 2015 y las buenas prácticas internacionales de protección de datos incluyendo lineamientos del GDPR, informa que es responsable del tratamiento de los datos personales recolectados a través de sus canales de contacto. Los únicos datos solicitados y almacenados son nombre completo, correo electrónico y número telefónico/celular, los cuales serán utilizados exclusivamente para establecer comunicación con el titular, enviar información sobre servicios de consultoría, asesorías en análisis financiero y contratación pública, compartir contenido profesional o comercial, dar respuesta a solicitudes, mantener un registro interno de clientes y cumplir obligaciones contractuales o legales derivadas de la relación con el titular. Los datos no serán vendidos, cedidos ni transferidos a terceros sin autorización expresa, salvo obligación legal o requerimiento de autoridad competente. La información será tratada bajo medidas técnicas, administrativas y jurídicas que buscan impedir su pérdida, uso no autorizado o alteración, salvaguardando la confidencialidad e integridad de las bases de datos. El titular podrá ejercer en cualquier momento los derechos contemplados en el artículo 8 de la Ley 1581 de 2012, tales como conocer, actualizar, rectificar o solicitar la supresión de sus datos, revocar autorizaciones, ser informado sobre el uso otorgado a su información y presentar quejas ante la Superintendencia de Industria y Comercio. Para realizar solicitudes relacionadas con acceso, corrección o eliminación, el titular deberá escribir al correo juliansegurainversinista@gmail.com, indicando nombre completo, requerimiento y medio de contacto; la respuesta será emitida en un plazo máximo de quince (15) días hábiles. La entrega voluntaria de datos mediante formularios, WhatsApp, correo u otros canales implica conocimiento y aceptación de esta política. La presente política tiene vigencia desde su publicación y podrá ser actualizada, caso en el cual se comunicará al titular por medios oportunos cuando exista un cambio en la finalidad del tratamiento.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div>© 2024 Segura Bejarano — Investing Consulting.</div>
+            <div>Diseño de Alta Fidelidad</div>
+            <div id="footer-date">2024</div>
+        </footer>
+    </div>
+
+    <script>
+        // Date handling
+        function updateDates() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = now.toLocaleDateString('es-ES', options).toUpperCase();
+            
+            // Update Nav Date
+            document.getElementById('current-date-nav').innerText = formattedDate;
+            
+            // Update Hero Label with dynamic date
+            const heroDateDisplay = document.getElementById('hero-date-display');
+            heroDateDisplay.innerText = `EDICIÓN: ${formattedDate}`;
+            
+            // Update Footer Year
+            document.getElementById('footer-date').innerText = now.getFullYear();
+        }
+
+        // Toggle Privacy Policy Accordion
+        function togglePrivacy() {
+            const box = document.getElementById('privacy-box');
+            const icon = document.getElementById('privacy-icon');
+            box.classList.toggle('open');
+            icon.innerText = box.classList.contains('open') ? '↑' : '↓';
+        }
+
+        // Initialize animations and dates
+        window.addEventListener('load', () => {
+            updateDates();
+            document.getElementById('hero').classList.add('active');
+        });
+
+        // Custom Cursor Follower
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+
+        // Narrative Text Reveal on Scroll
+        const narrativeWords = document.querySelectorAll('#revealText span');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + window.innerHeight * 0.7;
+            narrativeWords.forEach(word => {
+                if (scrollPos > word.offsetTop + word.parentElement.parentElement.offsetTop) {
+                    word.classList.add('active');
+                } else {
+                    word.classList.remove('active');
+                }
+            });
+        });
+
+        // Form Submission Mock
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
